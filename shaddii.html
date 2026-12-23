@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfect Match Matrimony</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff5f7;color:#333}
+header{background:#861b50;color:white;text-align:center;padding:25px}
+nav{background:#5e1037;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:12px}
+.hero{text-align:center;padding:55px 15px;background:#f8dce8}
+.hero h2{font-size:35px;color:#861b50}
+.container{max-width:750px;margin:30px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 3px 15px #ddd}
+h2{text-align:center;color:#861b50}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:7px;border:1px solid #ccc;border-radius:7px}
+button{background:#861b50;color:white;border:0;padding:13px 22px;border-radius:7px;cursor:pointer;margin-top:20px}
+button:hover{background:#5e1037}
+.profile{background:#fff0f5;padding:18px;margin-top:20px;border-radius:10px}
+footer{background:#5e1037;color:white;text-align:center;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Perfect Match ❤️</h1>
+<p>Find Your Perfect Life Partner</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#register">Register</a>
+<a href="#profiles">Profiles</a>
+<a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome to Perfect Match</h2>
+<p>Start Your Beautiful Journey Today!</p>
+<a href="#register"><button>Register Now</button></a>
+</section>
+
+<section class="container" id="register">
+<h2>Create Your Matrimonial Profile</h2>
+
+<form id="form">
+
+<label>Full Name</label>
+<input id="name" required>
+
+<label>Gender</label>
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Date of Birth</label>
+<input type="date" id="dob" required>
+
+<label>Religion</label>
+<select id="religion">
+<option value="">Select Religion</option>
+<option>Hindu</option>
+<option>Muslim</option>
+<option>Christian</option>
+<option>Sikh</option>
+<option>Buddhist</option>
+<option>Jain</option>
+<option>Other</option>
+</select>
+
+<label>Caste</label>
+<input id="caste" placeholder="Enter Caste">
+
+<label>Sub Caste</label>
+<input id="subcaste" placeholder="Enter Sub Caste">
+
+<label>Education</label>
+<input id="education" placeholder="Your Education">
+
+<label>Profession</label>
+<input id="profession" placeholder="Your Job">
+
+<label>Annual Income</label>
+<input id="income" placeholder="Annual Income">
+
+<label>Family Details</label>
+<textarea id="family" rows="3"></textarea>
+
+<label>City</label>
+<input id="city">
+
+<label>About Yourself</label>
+<textarea id="about" rows="3"></textarea>
+
+<button type="submit">Create Profile</button>
+</form>
+
+<div id="result"></div>
+</section>
+
+<section class="container" id="profiles">
+<h2>Profiles</h2>
+<div id="profileList">
+<p>Register to create a profile.</p>
+</div>
+</section>
+
+<section class="container" id="about">
+<h2>About Us</h2>
+<p>Perfect Match is a matrimonial website project designed to help people find suitable life partners.</p>
+</section>
+
+<footer>
+<p>© 2026 Perfect Match Matrimony</p>
+<p>Made with ❤️</p>
+</footer>
+
+<script>
+const form=document.getElementById("form");
+const profileList=document.getElementById("profileList");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const data={
+name:document.getElementById("name").value,
+gender:document.getElementById("gender").value,
+dob:document.getElementById("dob").value,
+religion:document.getElementById("religion").value,
+caste:document.getElementById("caste").value,
+subcaste:document.getElementById("subcaste").value,
+education:document.getElementById("education").value,
+profession:document.getElementById("profession").value,
+income:document.getElementById("income").value,
+family:document.getElementById("family").value,
+city:document.getElementById("city").value,
+about:document.getElementById("about").value
+};
+
+const card=document.createElement("div");
+card.className="profile";
+
+const title=document.createElement("h3");
+title.textContent=data.name;
+card.appendChild(title);
+
+const details=[
+["Gender",data.gender],
+["Date of Birth",data.dob],
+["Religion",data.religion],
+["Caste",data.caste],
+["Sub Caste",data.subcaste],
+["Education",data.education],
+["Profession",data.profession],
+["Income",data.income],
+["Family",data.family],
+["City",data.city],
+["About",data.about]
+];
+
+details.forEach(([label,value])=>{
+const p=document.createElement("p");
+p.textContent=label+": "+value;
+card.appendChild(p);
+});
+
+profileList.prepend(card);
+form.reset();
+document.getElementById("profiles").scrollIntoView();
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfect Match Matrimony</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff5f7;color:#333}
+header{background:#861b50;color:white;text-align:center;padding:25px}
+nav{background:#5e1037;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:12px}
+.hero{text-align:center;padding:55px 15px;background:#f8dce8}
+.hero h2{font-size:35px;color:#861b50}
+.container{max-width:750px;margin:30px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 3px 15px #ddd}
+h2{text-align:center;color:#861b50}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:7px;border:1px solid #ccc;border-radius:7px}
+button{background:#861b50;color:white;border:0;padding:13px 22px;border-radius:7px;cursor:pointer;margin-top:20px}
+button:hover{background:#5e1037}
+.profile{background:#fff0f5;padding:18px;margin-top:20px;border-radius:10px}
+footer{background:#5e1037;color:white;text-align:center;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Perfect Match ❤️</h1>
+<p>Find Your Perfect Life Partner</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#register">Register</a>
+<a href="#profiles">Profiles</a>
+<a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome to Perfect Match</h2>
+<p>Start Your Beautiful Journey Today!</p>
+<a href="#register"><button>Register Now</button></a>
+</section>
+
+<section class="container" id="register">
+<h2>Create Your Matrimonial Profile</h2>
+
+<form id="form">
+
+<label>Full Name</label>
+<input id="name" required>
+
+<label>Gender</label>
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Date of Birth</label>
+<input type="date" id="dob" required>
+
+<label>Religion</label>
+<select id="religion">
+<option value="">Select Religion</option>
+<option>Hindu</option>
+<option>Muslim</option>
+<option>Christian</option>
+<option>Sikh</option>
+<option>Buddhist</option>
+<option>Jain</option>
+<option>Other</option>
+</select>
+
+<label>Caste</label>
+<input id="caste" placeholder="Enter Caste">
+
+<label>Sub Caste</label>
+<input id="subcaste" placeholder="Enter Sub Caste">
+
+<label>Education</label>
+<input id="education" placeholder="Your Education">
+
+<label>Profession</label>
+<input id="profession" placeholder="Your Job">
+
+<label>Annual Income</label>
+<input id="income" placeholder="Annual Income">
+
+<label>Family Details</label>
+<textarea id="family" rows="3"></textarea>
+
+<label>City</label>
+<input id="city">
+
+<label>About Yourself</label>
+<textarea id="about" rows="3"></textarea>
+
+<button type="submit">Create Profile</button>
+</form>
+
+<div id="result"></div>
+</section>
+
+<section class="container" id="profiles">
+<h2>Profiles</h2>
+<div id="profileList">
+<p>Register to create a profile.</p>
+</div>
+</section>
+
+<section class="container" id="about">
+<h2>About Us</h2>
+<p>Perfect Match is a matrimonial website project designed to help people find suitable life partners.</p>
+</section>
+
+<footer>
+<p>© 2026 Perfect Match Matrimony</p>
+<p>Made with ❤️</p>
+</footer>
+
+<script>
+const form=document.getElementById("form");
+const profileList=document.getElementById("profileList");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const data={
+name:document.getElementById("name").value,
+gender:document.getElementById("gender").value,
+dob:document.getElementById("dob").value,
+religion:document.getElementById("religion").value,
+caste:document.getElementById("caste").value,
+subcaste:document.getElementById("subcaste").value,
+education:document.getElementById("education").value,
+profession:document.getElementById("profession").value,
+income:document.getElementById("income").value,
+family:document.getElementById("family").value,
+city:document.getElementById("city").value,
+about:document.getElementById("about").value
+};
+
+const card=document.createElement("div");
+card.className="profile";
+
+const title=document.createElement("h3");
+title.textContent=data.name;
+card.appendChild(title);
+
+const details=[
+["Gender",data.gender],
+["Date of Birth",data.dob],
+["Religion",data.religion],
+["Caste",data.caste],
+["Sub Caste",data.subcaste],
+["Education",data.education],
+["Profession",data.profession],
+["Income",data.income],
+["Family",data.family],
+["City",data.city],
+["About",data.about]
+];
+
+details.forEach(([label,value])=>{
+const p=document.createElement("p");
+p.textContent=label+": "+value;
+card.appendChild(p);
+});
+
+profileList.prepend(card);
+form.reset();
+document.getElementById("profiles").scrollIntoView();
+});
+</script>
+
+</body>
+</html>
